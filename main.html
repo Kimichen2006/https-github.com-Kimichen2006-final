@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水珠御守・緊急搶救測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F9FF;--card:#fff;--ink:#12365E;--sub:#4F6F93;--blue:#3B9BE8;--pale:#D6EBFF;--dot:#FFD866;--line:#BFDDF7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1D33;--card:#13294A;--ink:#EAF4FF;--sub:#9DB9D8;--blue:#5DB0F2;--pale:#1C3A63;--line:#2A4C7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1D33;--card:#13294A;--ink:#EAF4FF;--sub:#9DB9D8;--blue:#5DB0F2;--pale:#1C3A63;--line:#2A4C7A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+background-image:radial-gradient(var(--pale) 2px,transparent 2.5px);background-size:26px 26px}
+main{max-width:520px;margin:0 auto;padding:20px 18px 48px}
+h1{font-weight:900;font-size:34px;line-height:1.25;margin:8px 0 12px;letter-spacing:.02em}
+h2{font-size:21px;line-height:1.5;margin:0 0 18px;font-weight:700}
+p{margin:0 0 14px}
+.sub{color:var(--sub)}
+.drop{width:84px;height:104px;display:block;margin:12px 0 4px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 28px;font-weight:700;font-size:17px;width:100%}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue);margin-top:10px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
+.cats{display:grid;gap:10px;margin:22px 0}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.cat b{display:block;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--pale);border-radius:999px;padding:1px 10px;font-size:13px}
+.prog{display:flex;gap:8px;margin-bottom:20px}
+.prog i{flex:1;height:10px;border-radius:999px;background:var(--pale)}
+.prog i.on{background:var(--blue)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;font-size:16px;line-height:1.55}
+.opt:active{background:var(--pale);border-color:var(--blue)}
+.qn{color:var(--blue);font-weight:700;font-size:15px;margin-bottom:4px}
+.hide{display:none}
+.charm{position:relative;border-radius:30px;padding:26px 22px 22px;text-align:center;color:#fff;overflow:hidden;
+background-color:var(--blue);background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px),radial-gradient(rgba(255,255,255,.3) 2px,transparent 2.5px);background-size:30px 30px,30px 30px;background-position:0 0,15px 15px;border:3px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.charm .tag{display:inline-block;background:#fff;color:#12365E;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700}
+.charm h2{font-size:28px;font-weight:900;margin:12px 0 6px;color:#fff;text-shadow:0 2px 0 rgba(18,54,94,.25)}
+.charm .state{background:rgba(255,255,255,.94);color:#12365E;border-radius:20px;padding:12px 14px;margin:14px 0 0;font-size:15px;text-align:left}
+.charm .bless{margin:14px 4px 0;font-size:15.5px;line-height:1.75}
+.tip{margin-top:16px;padding:14px 16px;border-radius:20px;background:var(--card);border:2px dashed var(--blue);font-size:15px}
+.tip b{color:var(--blue)}
+.go{margin-top:16px;font-size:14px;color:var(--sub);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+  <svg class="drop" viewBox="0 0 84 104" aria-hidden="true"><path d="M42 4C42 4 8 44 8 66a34 34 0 0 0 68 0C76 44 42 4 42 4Z" fill="var(--blue)"/><circle cx="30" cy="70" r="5" fill="#fff" opacity=".85"/><circle cx="48" cy="82" r="3.5" fill="#fff" opacity=".7"/><circle cx="54" cy="62" r="6" fill="#fff" opacity=".6"/></svg>
+  <h1>水珠御守<br>緊急搶救測驗</h1>
+  <p class="sub">4～6 月的小危機，一次幫你接住。回答 6 個日常小問題，看看你現在最需要哪一款御守。</p>
+  <button class="btn" id="start">開始搶救</button>
+  <div class="cats" aria-label="10 款御守">
+    <div class="cat"><b>升學與考期</b><div class="chips" data-cat="升學與考期"></div></div>
+    <div class="cat"><b>戀愛與心動</b><div class="chips" data-cat="戀愛與心動"></div></div>
+    <div class="cat"><b>校園突發</b><div class="chips" data-cat="校園突發"></div></div>
+    <div class="cat"><b>日常小確幸</b><div class="chips" data-cat="日常小確幸"></div></div>
+  </div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="qn" id="qn"></div>
+  <h2 id="qt"></h2>
+  <div id="opts"></div>
+</section>
+
+<section id="result" class="hide">
+  <div class="charm" id="card"></div>
+  <div class="tip" id="tip"></div>
+  <p class="go">截圖保留這個畫面，到線下活動現場領取實體御守與小禮。</p>
+  <button class="btn" id="share">分享到 IG 限動或 Threads</button>
+  <button class="btn ghost" id="again">重新測一次</button>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var C={
+a:["填志願不迷路御守","升學與考期","志願表看到眼花、選系還在猶豫，你現在最需要一盞指路的小燈。","志願很多，但適合你的只有一個。不用急著一次看清全部，順著真正讓你眼睛亮起來的方向走，就會慢慢看清路。","把最有感的 3 個校系先圈起來，其他放一邊，今天只要多認識其中一個就好。"],
+b:["面試穩住陣腳御守","升學與考期","面試或重要考試快到了，心跳比平常快一點，這是你很在乎的證明。","進考場前先深深吸一口氣，你走過的每一段準備都在底氣裡。把真實的自己說出來，就已經很棒了。","出門前對鏡子說一次自我介紹，語速放慢一點，比背稿更有用。"],
+c:["分科衝刺步步穩御守","升學與考期","分科倒數中，你需要的是穩穩續航的節奏，而不是更快的速度。","不用跟別人比快，只要今天比昨天多懂一點、多穩一點就好。這段路陪你一起走，我們慢慢來。","今天只訂一個小目標，完成就打勾，累了就睡，明天才有力氣。"],
+d:["段考不失常御守","升學與考期","段考或小考快到了，你怕的不是不會，是會的東西在考場上粗心溜走。","讀過的都記得、寫出來的都對。保持清爽的心情上場，把平常的實力穩穩拿出來。","交卷前留 5 分鐘，只檢查單位、正負號和題目問的是什麼。"],
+e:["清醒不暈船御守","戀愛與心動","已讀或一句話就讓你小劇場大爆發，心動很美好，但腦袋有點太忙了。","心動很美好，但別讓小劇場綁架你的好心情。先好好站穩自己，喜歡別人也能保有清醒與自在。","回訊息之前先喝一口水，問問自己：這是事實，還是我的想像？"],
+f:["勇敢說出口御守","戀愛與心動","心裡有話想說，卻還在猶豫，這些話已經在你心裡放了一陣子。","有些話憋在心裡會變重，說出來反而輕鬆。不管結果如何，願意踏出那一步的你已經很勇敢了。","先把想說的話寫成一句最短的版本，不用完美，真誠就夠。"],
+g:["雙向奔赴御守","戀愛與心動","曖昧正在升溫，你期待的是心意被好好接住。","願你的喜歡都有回應，願每一次靠近都剛剛好。在忙碌的青春裡，收穫一份甜甜的陪伴。","享受現在的小心動，也記得把自己的節奏留給自己。"],
+h:["演唱會搶票御守","校園突發","搶票大戰在即，手速、網速和心臟都要同時備戰。","手速夠快、網速夠順、座位夠甜。祝你順利搶到心儀的位置，把快樂穩穩抱在懷裡。","提早登入、確認付款方式，搶票前 10 分鐘先關掉其他分頁。"],
+i:["早起不遲到御守","校園突發","每天趕出門、通勤怕壓線，你的早晨需要多一點從容。","鬧鐘一響就醒來，出門一路綠燈不驚險。祝你每天都能從容出發，準時抵達想去的地方。","今晚先把書包和制服備好，早上少做一個決定，就多睡 5 分鐘。"],
+j:["低電量充飽御守","日常小確幸","你這陣子一直在往前衝，現在最需要的是一點小確幸，幫自己充個電。","忙碌的日子裡，也要好好收下小小的開心。今天不用完美，把自己照顧好就是最大的勝利。","找一件 10 分鐘內能做的小事，像是喝杯喜歡的飲料或聽一首歌，然後再出發。"]
+};
+var Q=[
+["週末早上睜開眼，你的腦袋第一個想到的是？",[["志願和校系資料還沒看完","a"],["昨天那則訊息，他到底什麼意思","e"],["票今天要開搶，手機呢","h"],["好想再睡，感覺有點沒電","j"]]],
+["離重要的一天只剩三天，你的狀態比較像？",[["反覆模擬面試怎麼回答","b"],["一直調整複習進度表","c"],["怕自己粗心寫錯","d"],["想說的話在腦中排練了很多次","f"]]],
+["朋友問你最近怎麼樣，你會回？",[["選系選到頭暈","a"],["他已讀了……","e"],["一直趕不上第一節","i"],["有點累，想要放空","j"]]],
+["現在收到哪個好消息，你最開心？",[["志願終於確定了","a"],["段考發揮得很穩","d"],["原來對方也喜歡我","g"],["搶票成功","h"]]],
+["以下哪個最像你的小缺點？",[["一緊張手心就冒汗","b"],["很會想太多、自己演小劇場","e"],["鬧鐘關了又睡著","i"],["看到別人進度比我快就焦慮","c"]]],
+["你最想收到哪一句祝福？",[["不用比快，慢慢來就好","c"],["你的喜歡都會被接住","g"],["說出來，就已經很棒了","f"],["今天的你剛剛好","j"]]]
+];
+var $=function(i){return document.getElementById(i)};
+var step=0,score={},last=[];
+
+document.querySelectorAll(".chips").forEach(function(box){
+  Object.keys(C).forEach(function(k){if(C[k][1]===box.dataset.cat){var s=document.createElement("span");s.className="chip";s.textContent=C[k][0].replace("御守","");box.appendChild(s)}});
+});
+
+function show(id){["intro","quiz","result"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});window.scrollTo(0,0)}
+function render(){
+  var q=Q[step];
+  $("prog").innerHTML=Q.map(function(_,i){return '<i class="'+(i<=step?"on":"")+'"></i>'}).join("");
+  $("qn").textContent="第 "+(step+1)+" 題，共 "+Q.length+" 題";
+  $("qt").textContent=q[0];
+  var box=$("opts");box.innerHTML="";
+  q[1].forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.type="button";b.textContent=o[0];
+    b.onclick=function(){pick(o[1])};box.appendChild(b);
+  });
+}
+function pick(k){
+  score[k]=(score[k]||0)+1;last.push(k);
+  step++;
+  if(step<Q.length){render()}else{finish()}
+}
+function finish(){
+  var best=null;
+  Object.keys(score).forEach(function(k){
+    if(best===null||score[k]>score[best]||(score[k]===score[best]&&last.lastIndexOf(k)>last.lastIndexOf(best)))best=k;
+  });
+  var c=C[best];
+  $("card").innerHTML='<span class="tag">'+c[1]+'</span><h2>'+c[0]+'</h2><div class="state"><b>搶救狀態：</b>'+c[2]+'</div><p class="bless">'+c[3]+'</p>';
+  $("tip").innerHTML='<b>暖心小提醒</b><br>'+c[4];
+  window.__res=c;
+  show("result");
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+$("start").onclick=function(){step=0;score={};last=[];show("quiz");render()};
+$("again").onclick=function(){show("intro")};
+$("share").onclick=function(){
+  var c=window.__res,t="我這次需要的是「"+c[0]+"」！你也來測測看你的搶救御守吧。";
+  try{
+    if(navigator.share){navigator.share({title:"水珠御守緊急搶救測驗",text:t}).catch(function(){});return}
+    navigator.clipboard.writeText(t).then(function(){toast("已複製分享文字")},function(){toast("請直接截圖分享")});
+  }catch(e){toast("請直接截圖分享")}
+};
+</script>
+</body>
+</html>
